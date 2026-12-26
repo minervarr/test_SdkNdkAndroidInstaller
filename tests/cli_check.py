@@ -3,7 +3,7 @@ import pathlib
 import subprocess
 import sys
 
-src = pathlib.Path(sys.argv[1])
+src = pathlib.Path(sys.argv[2])  # tools/ of test_ (argv[1] = core, unused here)
 for name, word in (("android_sdk_setup.py", "--ndk"), ("android_sdk_gui.py", "--self-test")):
     r = subprocess.run([sys.executable, "-B", str(src / name), "--help"], capture_output=True, text=True, timeout=60)
     print("$", name, "--help ->", r.returncode)
